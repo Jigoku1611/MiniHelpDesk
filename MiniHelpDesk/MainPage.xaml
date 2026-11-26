@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MiniHelpDesk.MainPage"
+    Title="Mini HelpDesk"
+    BackgroundColor="#121826">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,*"
+          RowSpacing="15">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="5">
+
+            <Label
+                Text="Mini HelpDesk"
+                FontSize="30"
+                FontAttributes="Bold"
+                TextColor="#F1F5F9"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="System obsługi zgłoszeń"
+                FontSize="15"
+                TextColor="#A0AEC0"
+                HorizontalOptions="Center"/>
+
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*"
+              RowDefinitions="*"
+              x:Name="MainLayout"
+              ColumnSpacing="20">
+
+            <ScrollView Grid.Column="0"
+                        x:Name="FormScroll">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Border
+                        Background="#1E293B"
+                        Stroke="#334155"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="15">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Label
+                                Text="Dane zgłoszenia"
+                                FontSize="22"
+                                FontAttributes="Bold"
+                                TextColor="#F1F5F9"/>
+
+                            <Entry
+                                x:Name="TitleEntry"
+                                Placeholder="Tytuł zgłoszenia"
+                                TextColor="#F1F5F9"
+                                PlaceholderColor="#94A3B8"
+                                BackgroundColor="#334155"/>
+
+                            <Editor
+                                x:Name="DescriptionEditor"
+                                Placeholder="Opis problemu"
+                                TextColor="#F1F5F9"
+                                PlaceholderColor="#94A3B8"
+                                BackgroundColor="#334155"
+                                AutoSize="TextChanges"
+                                HeightRequest="120"/>
+
+                            <Label
+                                Text="Priorytet:"
+                                TextColor="#F1F5F9"/>
+
+                            <Picker
+                                x:Name="PriorityPicker"
+                                Title="Wybierz priorytet"
+                                TextColor="#F1F5F9"
+                                TitleColor="#94A3B8"
+                                BackgroundColor="#334155">
+
+                                <Picker.Items>
+                                    <x:String>Niski</x:String>
+                                    <x:String>Średni</x:String>
+                                    <x:String>Wysoki</x:String>
+                                </Picker.Items>
+
+                            </Picker>
+
+                            <Button
+                                Text="Dodaj zgłoszenie"
+                                BackgroundColor="#2563EB"
+                                TextColor="White"
+                                Clicked="AddClicked"/>
+
+                            <Button
+                                Text="Zapisz zmiany"
+                                BackgroundColor="#15803D"
+                                TextColor="White"
+                                Clicked="UpdateClicked"/>
+
+                            <Button
+                                Text="Wyczyść formularz"
+                                BackgroundColor="#475569"
+                                TextColor="White"
+                                Clicked="ClearClicked"/>
+
+                            <Label
+                                x:Name="MessageLabel"
+                                TextColor="DarkRed"
+                                FontAttributes="Bold"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+            
+            <Grid Grid.Column="1"
+                  x:Name="ListLayout"
+                  RowDefinitions="Auto,*"
+                  RowSpacing="10">
+
+                <Label
+                    Grid.Row="0"
+                    Text="Lista zgłoszeń"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    TextColor="#F1F5F9"/>
+
+                <CollectionView
+                    Grid.Row="1"
+                    x:Name="TicketsList"
+                    SelectionMode="Single"
+                    SelectionChanged="TicketSelected">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border
+                                Background="#1E293B"
+                                Stroke="#334155"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="12"
+                                Margin="0,5">
+
+                                <VerticalStackLayout Spacing="7">
+
+                                    <Label
+                                        Text="{Binding Title}"
+                                        FontSize="18"
+                                        FontAttributes="Bold"
+                                        TextColor="#F1F5F9"/>
+
+                                    <Label
+                                        Text="{Binding Description}"
+                                        TextColor="#CBD5E1"/>
+
+                                    <Label
+                                        Text="{Binding Id, StringFormat='Numer: {0}'}"
+                                        TextColor="#94A3B8"/>
+
+                                    <Label
+                                        Text="{Binding Priority, StringFormat='Priorytet: {0}'}"
+                                        TextColor="#60A5FA"/>
+
+                                    <Label
+                                        Text="{Binding Status, StringFormat='Status: {0}'}"
+                                        FontAttributes="Bold"
+                                        TextColor="#FBBF24"/>
+
+                                    <Label
+                                        Text="{Binding CreatedAt, StringFormat='Data: {0:dd.MM.yyyy HH:mm}'}"
+                                        TextColor="#94A3B8"
+                                        FontSize="12"/>
+
+                                    <FlexLayout
+                                        Direction="Row"
+                                        Wrap="Wrap">
+
+                                        <Button
+                                            Text="Nowe"
+                                            FontSize="11"
+                                            BackgroundColor="#2563EB"
+                                            TextColor="White"
+                                            Clicked="NewStatusClicked"
+                                            CommandParameter="{Binding Id}"
+                                            Margin="2"/>
+
+                                        <Button
+                                            Text="W trakcie"
+                                            FontSize="11"
+                                            BackgroundColor="#D97706"
+                                            TextColor="White"
+                                            Clicked="ProgressStatusClicked"
+                                            CommandParameter="{Binding Id}"
+                                            Margin="2"/>
+
+                                        <Button
+                                            Text="Zakończone"
+                                            FontSize="11"
+                                            BackgroundColor="#15803D"
+                                            TextColor="White"
+                                            Clicked="DoneStatusClicked"
+                                            CommandParameter="{Binding Id}"
+                                            Margin="2"/>
+
+                                    </FlexLayout>
+
+                                    <Button
+                                        Text="Usuń zgłoszenie"
+                                        BackgroundColor="#B91C1C"
+                                        TextColor="White"
+                                        Clicked="DeleteClicked"
+                                        CommandParameter="{Binding Id}"/>
+
+                                </VerticalStackLayout>
+                            </Border>
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+            </Grid>
+
+        </Grid>
+    </Grid>
+</ContentPage>
